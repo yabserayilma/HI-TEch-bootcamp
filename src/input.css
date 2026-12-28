@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base{
+  html{color-scheme:dark}
+  body{@apply min-h-screen bg-ink bg-fixed p-4 text-frost bg-[radial-gradient(ellipse_at_30%_0,#1d2a4d,#0b1020_65%)]}
+  header{@apply mb-3 flex flex-wrap items-center justify-between gap-3}
+  h1{@apply font-title text-2xl font-bold text-flame md:text-4xl [text-shadow:0_0_18px_#ff9d3c66]}
+  main{@apply grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]}
+  aside{@apply flex min-w-0 flex-col gap-2}
+  button,select{@apply cursor-pointer rounded-lg border border-edge bg-panel px-3 py-1.5 transition}
+  button{@apply enabled:hover:-translate-y-px enabled:hover:border-cyan enabled:hover:shadow-[0_0_12px_#38e1ff66] disabled:cursor-default disabled:opacity-40}
+  textarea{@apply block h-64 min-h-[220px] w-full resize-y bg-transparent p-3 font-mono text-sm leading-relaxed text-cyan md:h-[42vh]}
+  pre{@apply max-h-40 min-h-[5rem] overflow-auto whitespace-pre-wrap border-l-4 border-flame bg-[#0a0e1a] p-3 text-sm}
+  code{@apply rounded bg-panel px-1.5 py-0.5 text-xs text-cyan}
+  input[type=range]{@apply accent-cyan align-middle}
+  progress{@apply h-2 w-28 accent-flame}
+}
+@layer components{
+  #info{@apply text-cyan}
+  #run{@apply border-flame bg-flame font-bold text-ink}
+  .bar{@apply flex flex-wrap items-center gap-2}
+  .prog{@apply grid text-xs}
+  .stage{@apply grid place-items-center rounded-2xl border border-edge bg-[radial-gradient(#1a2442,#080c18)] p-3 shadow-[inset_0_0_60px_#000a] md:min-h-[60vh]}
+  #board{@apply max-h-[76vh] w-full object-contain}
+  .ide{@apply overflow-hidden rounded-xl border border-edge bg-[#0a0e1a]}
+  .tab{@apply w-max border-b-2 border-cyan bg-panel px-6 py-2}
+  .cmds{@apply flex flex-wrap gap-1.5}
+  .win{@apply animate-pop motion-reduce:animate-none}
+}

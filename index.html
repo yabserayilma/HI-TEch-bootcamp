@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Robot Maze</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tailwind.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Robot Maze</h1>
+        <p id="info"></p>
+      </div>
+      <div class="bar">
+        <select id="world" aria-label="World"></select
+        ><select id="level" aria-label="Level"></select>
+        <div class="prog">
+          <span id="progress"></span
+          ><progress id="meter" max="20" value="0"></progress>
+        </div>
+        <button id="mute" aria-label="Sound">🔊</button
+        ><button id="full">⛶ Fullscreen</button>
+      </div>
+    </header>
+    <main>
+      <section class="stage"><canvas id="board"></canvas></section>
+      <aside>
+        <div class="ide">
+          <div class="tab">🐍 robot.py</div>
+          <textarea
+            id="code"
+            spellcheck="false"
+            aria-label="Python code"
+          ></textarea>
+        </div>
+        <div class="bar">
+          <button id="run">▶ Run</button><button id="step">⏭ Step</button
+          ><button id="stop">■ Stop</button><button id="reset">↺ Reset</button
+          ><button id="next">Next level ➜</button>
+        </div>
+        <label
+          >Speed <input id="speed" type="range" min="1" max="10" value="5"
+        /></label>
+        <pre id="log" role="status"></pre>
+        <p class="cmds">
+          <code>move()</code> <code>turn_left()</code> <code>turn_right()</code>
+          <code>front_is_clear()</code> <code>right_is_clear()</code>
+          <code>left_is_clear()</code> <code>at_goal()</code>
+        </p>
+      </aside>
+    </main>
+    <script src="js/maze.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/robot.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
